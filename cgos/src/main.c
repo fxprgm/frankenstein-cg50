@@ -38,6 +38,8 @@ int main(void)
         if(next == GO_QUIT)
             break;
     }
+    if(cg_cg50)
+        home_leave();         /* before the save: no stale screen while it is written, or on reopening */
     vars_save_if_dirty();     /* SAVE1: System's GO_QUIT and the exit popup leave here */
     backlight_restore();      /* the OS's own level again */
     cg_quit();

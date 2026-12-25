@@ -99,6 +99,8 @@ extern bool os_extras;
 
 /* HOME screen. Returns the index of the app to open. */
 int home_run(void);
+/* fx-CG50: what the display and the VRAM show when Frankenstein is left (home.c). */
+void home_leave(void);
 /* The OS's list popup over the screen that behind() draws (without dupdate).
    Returns the item picked, or -1 (BACK). */
 int popup_menu(char const *title, char const *const *items, int n, void (*behind)(void));

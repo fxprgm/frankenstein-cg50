@@ -20,6 +20,12 @@ has run: the OS tries to resume it, and it exits again at once (gint's `gint.h`,
 there reloads its data and runs `main()` from the start. The emergency exit (SHIFT + 7 + 3 + AC/ON)
 goes the same way. On the fx-CG100 `main()` still returns to MPM.
 
+When it is opened again, the OS first shows what the VRAM held on leaving, for about a quarter of a
+second (its own status bar on top), until `main()` has drawn HOME. That was the exit question, seen
+on a real fx-CG50. So `home_leave()` (home.c) draws HOME over the question before the save, and
+leaves HOME with the first app selected, as `main()` starts it, in the VRAM. After the emergency exit
+the VRAM is left white (`cg_unprotect()`).
+
 Checked in the emulator on OS 3.60, 3.80 and 3.81: leave and open again, with and without another
 add-in in between, and after 70 minutes switched off at the MAIN MENU. c47-cg calls syscall 0x1834
 before gint's menu, for add-ins that are switched off while they run; Frankenstein cannot be, so it
@@ -92,6 +98,7 @@ with the real OS's frames in cgos/tests. Strings no frame shows are marked "unco
 - Distribution's Input Descriptions other than Normal's (and "No Data" in the Catalog) are our own
   wording: no frame of the real OS shows them.
 - Backlight (lib/backlight.c drives the CG100's display controller): off on the CG50.
-- Real calculators: only v0.1.0-alpha.1 has been run on one, by one user, on OS 3.80 (issue #1: no
-  crash, everything they tried worked, but it did not open again right after leaving; see Leaving).
-  The fix for that has been run in the emulator only.
+- Real calculators: v0.1.0-alpha.1 has been run by one user on OS 3.80 (issue #1: no crash,
+  everything they tried worked, but it did not open again right after leaving; see Leaving). With
+  `gint_setrestart(1)` it opens again on a real CG50 with OS 3.60. The change that keeps the exit
+  question from showing on reopening has been run in the emulator only.

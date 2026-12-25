@@ -22,8 +22,9 @@ CG100 body with CG50 parts.
 Status: early alpha. In the fx-CG50 emulator (OS 3.60) HOME, Calculate (exact answers, √,
 fractions, trig, equations, the Tools menu and the Catalog) and the other built apps work. One user
 has run v0.1.0-alpha.1 on a **real fx-CG50 (OS 3.80)** and reports no crash and that everything they
-tried worked ([issue #1](https://github.com/fxprgm/frankenstein-cg50/issues/1)); other OS versions
-have not been tried on a real calculator yet.
+tried worked ([issue #1](https://github.com/fxprgm/frankenstein-cg50/issues/1)). Opening it again
+after leaving, fixed since, has been tried on a real fx-CG50 with OS 3.60. OS 3.81 has only been
+tried in the emulator.
 
 ## Using it on the fx-CG50
 

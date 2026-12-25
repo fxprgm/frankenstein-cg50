@@ -125,6 +125,17 @@ static void draw(void)
     dupdate();
 }
 
+/* fx-CG50, on the way out: the exit question (or an app's last screen) goes from
+   the display at once. When Frankenstein is opened again, the OS shows what the
+   VRAM held for about a quarter of a second before main() starts afresh: leave
+   it the HOME that main() then draws, the first app selected. */
+void home_leave(void)
+{
+    draw();
+    sel = scroll = 0;
+    draw_screen();
+}
+
 /* the cell that was lit and the one lit now (the view has not scrolled) */
 static void cells(int was)
 {

@@ -259,4 +259,8 @@ static void cg_unprotect(void)
 {
     g_abort_armed = false;
     gtlb_quit();
+    /* fx-CG50, left by the kill chord (cg_quit() has not run): the OS shows the
+       VRAM again for a moment when the add-in is reopened; not the hung screen */
+    if(cg_cg50 && g_timer >= 0)
+        dclear(C_WHITE);
 }
