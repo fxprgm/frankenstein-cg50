@@ -99,6 +99,6 @@ with the real OS's frames in cgos/tests. Strings no frame shows are marked "unco
   wording: no frame of the real OS shows them.
 - Backlight (lib/backlight.c drives the CG100's display controller): off on the CG50.
 - Real calculators: v0.1.0-alpha.1 has been run by one user on OS 3.80 (issue #1: no crash,
-  everything they tried worked, but it did not open again right after leaving; see Leaving). With
-  `gint_setrestart(1)` it opens again on a real CG50 with OS 3.60. The change that keeps the exit
-  question from showing on reopening has been run in the emulator only.
+  everything they tried worked, but it did not open again right after leaving; see Leaving). With the
+  fixes in Leaving it opens again, and without the exit question showing, on a real CG50 with OS
+  3.60. OS 3.81 and the way back from the emergency exit have been run in the emulator only.
