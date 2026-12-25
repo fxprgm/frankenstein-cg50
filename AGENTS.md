@@ -11,7 +11,8 @@ PointOfPressure/cg100-plus (add it as the remote `upstream`); keep CG50 changes 
 upstream changes can still be merged.
 
 - Test on the CG50 in the fx-CG50 emulator (hexbinoct/casio-cg50, `emu_go`), never only by building.
-  Say what was run in the emulator and what on a real calculator: so far nothing on a real CG50.
+  Say what was run in the emulator and what on a real calculator: so far only v0.1.0-alpha.1 on a
+  real CG50, by one user on OS 3.80 (issue #1).
 - On the CG50 the rules below that name the CG100 (MPM, the CG100 gint fork only, `cg100-push`)
   read as: a normal fx-CG50 add-in started from MENU, built with the same toolchain.
 - Never put firmware bytes or anything derived from them (fonts, OS strings) in this repo; read them

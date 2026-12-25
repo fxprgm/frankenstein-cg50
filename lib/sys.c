@@ -3,6 +3,7 @@
 #include "tlb/tlb.h"
 
 #include <gint/clock.h>
+#include <gint/gint.h>
 #include <gint/hardware.h>
 #include <gint/kmalloc.h>
 #include <gint/timer.h>
@@ -192,6 +193,13 @@ bool cg_init(void)
         sleep_ms(4000);
         return false;
     }
+
+    /* fx-CG50: an add-in that returns to the OS cannot be opened again until
+       another one has run (the OS resumes it, and it exits again at once). With
+       this, gint opens the MAIN MENU itself when main() ends, and choosing
+       Frankenstein there starts it afresh. */
+    if(cg_cg50)
+        gint_setrestart(1);
 
     /* The OS heap is replaced by a refusing arena (noosheap.c); drop it from
        the list too, so malloc() only ever uses our own RAM. */

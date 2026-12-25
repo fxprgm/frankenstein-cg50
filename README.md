@@ -20,8 +20,10 @@ CG100 body with CG50 parts.
 - The same `.g3a` still runs on the fx-CG100 as CG100+ did.
 
 Status: early alpha. In the fx-CG50 emulator (OS 3.60) HOME, Calculate (exact answers, √,
-fractions, trig, equations, the Tools menu and the Catalog) and the other built apps work. **Not
-tried on a real calculator yet.**
+fractions, trig, equations, the Tools menu and the Catalog) and the other built apps work. One user
+has run v0.1.0-alpha.1 on a **real fx-CG50 (OS 3.80)** and reports no crash and that everything they
+tried worked ([issue #1](https://github.com/fxprgm/frankenstein-cg50/issues/1)); other OS versions
+have not been tried on a real calculator yet.
 
 ## Using it on the fx-CG50
 
@@ -31,7 +33,9 @@ to the calculator's storage memory: connect by USB, choose "USB Flash", copy, ej
 
 **Leaving, back to the CG50's MAIN MENU:** go to HOME (MENU), press **OPTN**, then **OK** (F6, EXE
 or 1) at "Exit Frankenstein?". Inside Frankenstein the MENU key is the CG100's HOME key, so it does
-not take you to the CG50's MAIN MENU on its own.
+not take you to the CG50's MAIN MENU on its own. To come back, open **Frankenstein** from the MAIN
+MENU again: it starts afresh on HOME. (v0.1.0-alpha.1 does not open again right after you leave it:
+open another add-in first.)
 
 **If it hangs:** hold **SHIFT + 7 + 3 + AC/ON** together for 2 seconds. That leaves Frankenstein
 from anywhere.
@@ -52,7 +56,7 @@ CG50's keys and gives the apps the CG100 keys they stand for:
 | previous / next tab | F1 / F2 |
 | page up / down | F3 / F4 |
 | SETTINGS | SHIFT MENU (SET UP) |
-| FORMAT | F⇔D |
+| FORMAT | S⇔D |
 
 - The CG50's own SHIFT and ALPHA meanings are kept: SHIFT x² is √, SHIFT ^ is ˣ√, SHIFT ln is eˣ,
   SHIFT ×10ˣ is π, SHIFT (−) is Ans, SHIFT . is =; log, ln, (−) and → type what they say, and

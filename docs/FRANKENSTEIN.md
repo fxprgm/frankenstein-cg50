@@ -11,6 +11,20 @@ What differs from CG100+ and why. Everything is chosen at run time by `cg_cg50` 
 - No remote link (cg100-remote's USB protocol) yet.
 - The kill chord reads SHIFT from the CG50's matrix (row 8, not 7).
 
+## Leaving (lib/sys.c)
+
+An fx-CG50 add-in that returns from `main()` to the OS cannot be opened again until another add-in
+has run: the OS tries to resume it, and it exits again at once (gint's `gint.h`, at
+`gint_setrestart()`). v0.1.0-alpha.1 did that. So on the CG50 `cg_init()` calls
+`gint_setrestart(1)`: when `main()` ends, gint opens the MAIN MENU itself, and choosing Frankenstein
+there reloads its data and runs `main()` from the start. The emergency exit (SHIFT + 7 + 3 + AC/ON)
+goes the same way. On the fx-CG100 `main()` still returns to MPM.
+
+Checked in the emulator on OS 3.60, 3.80 and 3.81: leave and open again, with and without another
+add-in in between, and after 70 minutes switched off at the MAIN MENU. c47-cg calls syscall 0x1834
+before gint's menu, for add-ins that are switched off while they run; Frankenstein cannot be, so it
+does without.
+
 ## Memory
 
 gint's own heap on the CG50 is about 650 KB (`_uram` and `_ostk`); CG100+ expects ~6 MiB (pictures
@@ -78,4 +92,6 @@ with the real OS's frames in cgos/tests. Strings no frame shows are marked "unco
 - Distribution's Input Descriptions other than Normal's (and "No Data" in the Catalog) are our own
   wording: no frame of the real OS shows them.
 - Backlight (lib/backlight.c drives the CG100's display controller): off on the CG50.
-- Never run on a real fx-CG50 yet.
+- Real calculators: only v0.1.0-alpha.1 has been run on one, by one user, on OS 3.80 (issue #1: no
+  crash, everything they tried worked, but it did not open again right after leaving; see Leaving).
+  The fix for that has been run in the emulator only.
